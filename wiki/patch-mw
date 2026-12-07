@@ -3,8 +3,8 @@
 cd /usr/share/webapps/mediawiki
 
 patch -p0 <<'EOF'
---- Sanitizer.php	2023-01-10 14:50:23.056232819 +0800
-+++ Sanitizer.php	2023-01-10 14:50:43.652403140 +0800
+--- includes/Parser/Sanitizer.php	2023-01-10 14:50:23.056232819 +0800
++++ includes/Parser/Sanitizer.php	2023-01-10 14:50:43.652403140 +0800
 @@ -191,7 +191,7 @@
  			$htmlnest = [ # Tags that can be nested--??
  				'table', 'tr', 'td', 'th', 'div', 'blockquote', 'ol', 'ul',
@@ -14,4 +14,14 @@ patch -p0 <<'EOF'
  			];
  			$tabletags = [ # Can only appear inside table, we will close them
  				'td', 'th', 'tr',
+--- vendor/wikimedia/parsoid/src/Wikitext/Consts.php	2026-12-07 18:51:01.494540872 +0800
++++ vendor/wikimedia/parsoid/src/Wikitext/Consts.php	2026-12-07 18:51:10.411917465 +0800
+@@ -91,6 +91,7 @@
+ 				# In case you were wondering, explicit <a .. > HTML is NOT allowed in wikitext.
+ 				# That is why the <a> tag is missing from the allowed list.
+ 				'abbr',
++				'aside',
+ 				'b', 'bdi', 'bdo', 'big', 'blockquote', 'br',
+ 				'caption', 'center', 'cite', 'code',
+ 				'data', 'dd', 'del', 'dfn', 'div', 'dl', 'dt',
 EOF
